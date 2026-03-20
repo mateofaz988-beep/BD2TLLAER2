@@ -1,0 +1,175 @@
+/* Variables de color para fácil personalización */
+:root {
+    --primary-color: #2c3e50;    /* Azul oscuro profesional */
+    --accent-color: #3498db;     /* Azul brillante para botones */
+    --success-color: #27ae60;    /* Verde para guardar */
+    --bg-color: #f4f7f6;         /* Gris muy claro de fondo */
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Encabezado */
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 5px 0 0;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* Contenedor principal en Grid */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 25px;
+    padding: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Tarjetas (Cards) */
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    border-top: 5px solid var(--accent-color);
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* Botones */
+button {
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-save {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-save:hover {
+    background-color: #219150;
+    transform: translateY(-2px);
+}
+
+.btn-view {
+    background-color: var(--accent-color);
+    color: white;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.btn-view:hover {
+    background-color: #2980b9;
+}
+
+/* Listado de datos (Resultados) */
+.data-list {
+    margin-top: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Estilo para cada item de la lista */
+.item {
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    border-left: 5px solid var(--accent-color);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    animation: fadeIn 0.5s ease;
+}
+
+.item strong {
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* Scrollbar personalizada */
+.data-list::-webkit-scrollbar {
+    width: 6px;
+}
+.data-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* Animación simple */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    .card {
+        padding: 15px;
+    }
+}

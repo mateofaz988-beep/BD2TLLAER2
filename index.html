@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecánica ITSQMET | Panel de Control</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>SISTEMA DE GESTIÓN - MECÁNICA</h1>
+        <p>Usuario: Adrian Faz</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Gestión de Clientes</h2>
+            <form id="formCliente">
+                <input type="number" id="cli_id" placeholder="ID (Ej: 1)" required>
+                <input type="text" id="cli_nombre" placeholder="Nombre Completo" required>
+                <input type="text" id="cli_telefono" placeholder="Teléfono">
+                <input type="email" id="cli_email" placeholder="Correo Electrónico">
+                <button type="submit" class="btn-save">Guardar Cliente</button>
+            </form>
+            <button onclick="listarClientes()" class="btn-view">Actualizar Lista</button>
+            <div id="listaClientes" class="data-list"></div>
+        </section>
+
+        <section class="card">
+            <h2>Gestión de Vehículos</h2>
+            <form id="formVehiculo">
+                <input type="number" id="veh_id" placeholder="ID Vehículo" required>
+                <input type="text" id="veh_placa" placeholder="Placa (Ej: PBA-2026)" required>
+                <input type="text" id="veh_marca" placeholder="Marca" required>
+                <input type="number" id="veh_cliente_id" placeholder="ID del Dueño (Cliente)" required>
+                <button type="submit" class="btn-save">Registrar Vehículo</button>
+            </form>
+            <button onclick="listarVehiculos()" class="btn-view">Ver Vehículos</button>
+            <div id="listaVehiculos" class="data-list"></div>
+        </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
