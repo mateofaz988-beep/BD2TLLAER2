@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mecánica ITSQMET | Panel de Control</title>
+    <title>Mecánica ITSQMET</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <header>
         <h1>SISTEMA DE GESTIÓN - MECÁNICA</h1>
-        <p>Usuario: Adrian Faz</p>
+        <p>Taller 2 - Base de Datos II</p>
     </header>
 
     <main class="container">
@@ -18,11 +18,10 @@
             <form id="formCliente">
                 <input type="number" id="cli_id" placeholder="ID (Ej: 1)" required>
                 <input type="text" id="cli_nombre" placeholder="Nombre Completo" required>
-                <input type="text" id="cli_telefono" placeholder="Teléfono">
-                <input type="email" id="cli_email" placeholder="Correo Electrónico">
+                <input type="text" id="cli_telefono" placeholder="Teléfono" required>
+                <input type="email" id="cli_email" placeholder="Correo">
                 <button type="submit" class="btn-save">Guardar Cliente</button>
             </form>
-            <button onclick="listarClientes()" class="btn-view">Actualizar Lista</button>
             <div id="listaClientes" class="data-list"></div>
         </section>
 
@@ -32,11 +31,38 @@
                 <input type="number" id="veh_id" placeholder="ID Vehículo" required>
                 <input type="text" id="veh_placa" placeholder="Placa (Ej: PBA-2026)" required>
                 <input type="text" id="veh_marca" placeholder="Marca" required>
-                <input type="number" id="veh_cliente_id" placeholder="ID del Dueño (Cliente)" required>
+                <input type="number" id="veh_cliente_id" placeholder="ID del Dueño" required>
                 <button type="submit" class="btn-save">Registrar Vehículo</button>
             </form>
-            <button onclick="listarVehiculos()" class="btn-view">Ver Vehículos</button>
             <div id="listaVehiculos" class="data-list"></div>
+        </section>
+
+        <section class="card">
+            <h2>Gestión de Servicios</h2>
+            <form id="formServicio">
+                <input type="number" id="ser_id" placeholder="ID Servicio" required>
+                <input type="text" id="ser_desc" placeholder="Descripción (Ej: Cambio Aceite)" required>
+                <input type="number" step="0.01" id="ser_precio" placeholder="Precio ($)" required>
+                <button type="submit" class="btn-save">Guardar Servicio</button>
+            </form>
+            <div id="listaServicios" class="data-list"></div>
+        </section>
+
+        <section class="card">
+            <h2>Gestión de Órdenes</h2>
+            <form id="formOrden">
+                <input type="number" id="ord_id" placeholder="ID Orden" required>
+                <input type="number" id="ord_veh" placeholder="ID Vehículo" required>
+                <input type="date" id="ord_fecha" required>
+                <input type="number" step="0.01" id="ord_total" placeholder="Total a pagar ($)" required>
+                <select id="ord_est">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En proceso">En proceso</option>
+                    <option value="Finalizado">Finalizado</option>
+                </select>
+                <button type="submit" class="btn-save">Crear Orden</button>
+            </form>
+            <div id="listaOrdenes" class="data-list"></div>
         </section>
     </main>
 
